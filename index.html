@@ -1,0 +1,1720 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kad AR Pengelas Haiwan: Telur atau Anak?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="color-scheme" content="only light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<!-- Pustaka AI Adaptif berasaskan logik kabur (wajib) -->
+<script src="https://nazatulainiabdmajid.github.io/DidikARealiti_AI/ai-adaptif.js"></script>
+<style>
+/* Susun atur: bar fasa Kolb melekat di atas; setiap fasa satu panel; makmal kanvas di tengah. Warna fasa ikut kitaran Kolb. */
+:root{
+  color-scheme: only light;
+  --paper:#F4F6F1; --card:#FFFFFF; --ink:#1B2430; --muted:#5B6675; --line:#D9DED3; --soft:#ECEFE7;
+  --ce:#D9480F; --ce-soft:#FFE8DC; --ro:#6741D9; --ro-soft:#ECE5FF; --ac:#1864AB; --ac-soft:#E1EEFB; --ae:#2B8A3E; --ae-soft:#E3F4E6;
+  --ar:#0B7285; --ai:#C2255C; --ps:#B35C00;
+  --ok:#2B8A3E; --bad:#C92A2A;
+  --f-d:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif; --f-b:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--paper);color:var(--ink)}
+body{margin:0;font-family:var(--f-b);font-size:16.5px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--card)}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(26px,4.8vw,40px);font-weight:800} h2{font-size:clamp(22px,3.4vw,28px);font-weight:800} h3{font-size:18px;font-weight:600}
+p{margin:0} .muted{color:var(--muted)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.top .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--f-d);font-weight:800;margin-right:auto}
+.ph{display:flex;gap:6px;flex-wrap:wrap}
+.phb{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px 4px 5px;display:flex;gap:6px;align-items:center;font-size:14px;font-weight:700;color:var(--ink)}
+.phb .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12.5px}
+.phb[data-p="0"] .n{background:var(--ce)}.phb[data-p="1"] .n{background:var(--ro)}.phb[data-p="2"] .n{background:var(--ac)}.phb[data-p="3"] .n{background:var(--ae)}
+.phb[aria-current="true"]{border-color:var(--ink)}
+.phb.done::after{content:"✓";color:var(--ok);font-weight:800}
+@media (max-width:520px){.brand{display:none}.phb{padding:3px 9px 3px 4px;font-size:13px}.phb .n{width:19px;height:19px}}
+.stars{font-weight:800;color:var(--ps);font-variant-numeric:tabular-nums}
+
+main{padding-block:22px 40px;display:flex;flex-direction:column;gap:18px}
+.hero{display:flex;flex-direction:column;gap:8px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;border-top:6px solid var(--c,var(--ink))}
+.panel[data-p="0"]{--c:var(--ce);--cs:var(--ce-soft)}.panel[data-p="1"]{--c:var(--ro);--cs:var(--ro-soft)}.panel[data-p="2"]{--c:var(--ac);--cs:var(--ac-soft)}.panel[data-p="3"]{--c:var(--ae);--cs:var(--ae-soft)}
+.eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.guide{display:flex;gap:12px;align-items:flex-start;background:var(--cs,var(--soft));border-radius:14px;padding:12px 14px}
+.guide .av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--c,var(--ink));color:#fff;display:grid;place-items:center;font-family:var(--f-d);font-weight:800;font-size:18px}
+.guide p{font-size:16px}
+.guide b.who{display:block;font-size:13px;color:var(--muted);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:12px;padding:10px 18px;font-weight:700;background:var(--c,var(--ink));color:#fff}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:14.5px}
+.btn.big{font-size:19px;padding:14px 26px;border-radius:16px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:14.5px;color:var(--ink)}
+.chip[aria-pressed="true"]{border-color:var(--c);background:var(--cs)}
+.chip.done{border-color:var(--ok);background:#E3F4E6}
+
+.lab{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(#F7F9FC,#E7ECE1);touch-action:none;user-select:none}
+.lab video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.lab canvas{position:relative;display:block;width:100%;height:380px}
+.hud{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud span{background:rgba(255,255,255,.94);border-radius:8px;padding:3px 9px;font-size:13.5px;font-weight:700;border:1px solid rgba(27,36,48,.1)}
+.missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.fb{border-radius:10px;padding:9px 12px;font-size:15.5px}
+.fb.ok{background:#E3F4E6;color:var(--ok)}.fb.bad{background:#FFE3E3;color:var(--bad)}.fb.info{background:var(--soft)}
+
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+th{font-family:var(--f-d);font-size:13.5px;background:var(--soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;background:#fff}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;color:var(--ink);font-weight:600}
+.opt.right{border-color:var(--ok);background:#E3F4E6}.opt.wrong{border-color:var(--bad);background:#FFE3E3}
+textarea,input[type=number]{font:inherit;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink)}
+textarea{min-height:74px;resize:vertical}
+.formula{font-family:var(--f-d);font-size:clamp(19px,3.2vw,25px);font-weight:800;text-align:center;padding:12px;border-radius:12px;background:var(--cs)}
+.map{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+@media (max-width:560px){.map{grid-template-columns:1fr}}
+.map .side{border-radius:12px;padding:10px;background:var(--soft)}
+.map .eq{font-family:var(--f-d);font-size:24px;font-weight:800;color:var(--ac)}
+.chal{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.chal button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;color:var(--ink);display:flex;flex-direction:column;gap:2px}
+.chal button[aria-pressed="true"]{border-color:var(--ae);background:var(--ae-soft)}
+.chal button small{color:var(--muted);font-size:13.5px}
+.chal button.done{border-color:var(--ok)}
+.chal button.done b::after{content:" ✓";color:var(--ok)}
+.evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.evidence div{border-radius:12px;background:var(--soft);padding:10px;text-align:center}
+.evidence b{display:block;font-family:var(--f-d);font-size:26px}
+.mic{border:2px solid var(--ai);color:var(--ai);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700}
+.mic.on{background:var(--ai);color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;transition:all .3s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+/* Gaya Sokongan Dialog, panel misi, dan kotak AI Adaptif daripada template asal */
+.sd{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:1px 7px;margin-right:4px;color:#fff;vertical-align:2px}
+.sd-pencetus{background:#D9480F}.sd-peringatan{background:#6741D9}.sd-cadangan{background:#1864AB}.sd-pujian{background:#2B8A3E}.sd-ganjaran{background:#B35C00}
+#badges{cursor:pointer}
+.mode2{display:flex;gap:10px;flex-wrap:wrap;width:100%}.mode2 .btn{flex:1 1 240px;justify-content:center}
+.sd-ai{background:#E5F3F6;color:#0B7285;border:1.5px solid #0B7285}
+.aia{border:2px solid #0B7285;background:#F1F9FA;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.aiah{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mpanel{display:flex!important;flex-direction:column;gap:8px}
+.mcur{border:2.5px solid var(--ce);background:var(--ce-soft);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.mcur.isdone,.mcur.all{border-color:var(--ok);background:#E3F4E6}
+.mlab{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mcur .mt{font-size:18px}.mcur p{margin:0;font-size:15.5px}
+.mdots{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mdots button{font:inherit;font-weight:800;font-size:14px;min-width:44px;min-height:36px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.mdots button.done{border-color:var(--ok);background:#E3F4E6}
+.mdots button.on{outline:3px solid var(--ce);outline-offset:1px}
+.mdots span{font-size:14px;color:var(--muted);margin-left:4px}
+.cardPicker{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.pill-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12.5px;font-weight:700}
+.pill-egg{background:#E1EEFB;color:#1864AB}.pill-live{background:#E3F4E6;color:#2B8A3E}
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.concept-box{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.concept-box b.ctitle{display:block;font-family:var(--f-d);color:var(--ac);margin-bottom:4px}
+.credit{max-width:1100px;margin:28px auto 0;padding:18px 16px 26px;border-top:1.5px solid var(--line,#D9DED3);text-align:center;font-size:13.5px;line-height:1.55;color:var(--muted,#5C6670)}
+.credit p{margin:3px 0}.credit b{color:var(--ink,#1B2430)}
+.credit a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.credit .logos{display:flex;gap:18px;justify-content:center;align-items:center;margin-bottom:8px}
+.credit .logos img{height:46px;width:auto;object-fit:contain}
+.credit .lic{font-size:12.5px}
+.bAR{color:#D9480F}.bAI{color:#1864AB}
+.home{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:14.5px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;white-space:nowrap;cursor:pointer;font-family:inherit}
+.home.warn{border-color:#C92A2A;color:#C92A2A;background:#FFF5F5}
+.home:hover,.home:focus-visible{border-color:var(--ink)}
+.pnav{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;border-top:1.5px dashed var(--line);margin-top:6px;padding-top:14px}
+.pnav .btn{flex:0 1 auto}.pnav .sp{flex:1}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <button class="home" id="resetAll" type="button" data-key="pengelas-haiwan-t4-v1" title="Padam kemajuan dan mula semula">🔄 Mula semula</button>
+  <span class="brand">Telur atau Anak?</span>
+  <nav class="ph" aria-label="Fasa Kolb">
+    <button class="phb" data-p="0" aria-current="true"><span class="n">1</span>Alami</button>
+    <button class="phb" data-p="1"><span class="n">2</span>Renung</button>
+    <button class="phb" data-p="2"><span class="n">3</span>Faham</button>
+    <button class="phb" data-p="3"><span class="n">4</span>Cuba</button>
+  </nav>
+  <span class="stars" id="stars">★ 0</span>
+  <span class="stars" id="badges" title="Lencana">🏅 0</span>
+</div></div>
+
+<main class="wrap" id="app">
+  <header class="hero">
+    <span class="muted" style="font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px">Sains Tahun 4 · Sains Hayat · Haiwan Bertelur dan Haiwan Beranak</span>
+    <h1>Kad AR Pengelas Haiwan: Telur atau Anak?</h1>
+    <p class="muted">Main dahulu, fikir kemudian. Kenal pasti dua cara haiwan membiak, kelaskan haiwan, dan bongkar haiwan yang sering disalah anggap seperti ikan paus dan kelawar.</p>
+  </header>
+
+  <!-- FASA 1: ALAMI -->
+  <section class="panel" data-p="0" id="p0">
+    <span class="eyebrow">Fasa 1 · Alami (pengalaman konkrit)</span>
+    <div class="guide"><span class="av">RD</span><p><b class="who">Renjer Dani</b><span id="g0">Hai penjelajah Sains Tahun 4! Pilih kad haiwan, perhatikan petunjuk ciri dan habitatnya, kemudian seret kad itu ke zon <b>Bertelur</b> atau <b>Beranak</b>.</span></p></div>
+    <div class="row">
+      <div class="mode2">
+        <button class="btn big" id="startBtn">✋ Mula: seret dengan jari / tetikus</button>
+        <button class="btn big" style="--c:var(--ar)" id="camBtn">📷 Mula: kamera + gerak tangan</button>
+      </div>
+      <span class="muted" id="camStat" style="font-size:14.5px"></span>
+    </div>
+    <div class="missions" id="missions"></div>
+
+    <!-- Pemilih 8 kad AR haiwan & togol Petunjuk AR -->
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h3>Pilih Kad AR Haiwan (8 Haiwan)</h3>
+        <button class="chip" id="hintToggle" type="button" aria-pressed="true">👁️ Petunjuk AR: Papar</button>
+      </div>
+      <div class="cardPicker" id="animalPicker" role="group" aria-label="Pilih kad haiwan"></div>
+    </div>
+
+    <!-- Kanvas AR / Sentuhan -->
+    <div class="lab" id="lab">
+      <video id="vid" playsinline muted hidden></video>
+      <canvas id="cv" style="height:380px" aria-label="Zon pengelasan kad haiwan: seret kad ke Bertelur atau Beranak"></canvas>
+      <div class="hud"><span id="hAnimal">Kad: Ayam</span><span id="hHab">Habitat: Darat</span></div>
+    </div>
+
+    <div class="row">
+      <button class="btn ghost sm" id="btnEgg">🥚 Kelaskan: Bertelur</button>
+      <button class="btn ghost sm" id="btnLive">🍼 Kelaskan: Beranak</button>
+      <button class="btn ghost sm" id="resetBtn">↩️ Ambil semula kad</button>
+      <span class="muted" style="font-size:14.5px">Seret kad ke zon Bertelur atau Beranak, atau tekan butang. Dengan kamera: cubit (ibu jari + telunjuk) untuk memegang kad, bawa ke zon, buka jari untuk melepaskan.</span>
+    </div>
+    <div id="fb0"></div>
+  </section>
+
+  <!-- FASA 2: RENUNG -->
+  <section class="panel" data-p="1" id="p1" hidden>
+    <span class="eyebrow">Fasa 2 · Renung (pemerhatian reflektif)</span>
+    <div class="guide"><span class="av">RD</span><p><b class="who">Renjer Dani</b>Semua kad haiwan yang kamu kelaskan telah dicatat. Bandingkan haiwan dalam kumpulan <b>Bertelur</b> dan <b>Beranak</b>. Adakah habitat atau kebolehan terbang menentukan cara pembiakan?</p></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Log pengelasan kad AR kamu</h3>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>#</th><th>Haiwan</th><th>Habitat</th><th>Cara Membiak</th><th>Petunjuk</th></tr></thead>
+            <tbody id="logBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Carta corak: Habitat melawan Cara Pembiakan</h3>
+        <canvas id="chart" style="width:100%;height:260px" aria-label="Carta perbandingan habitat dan cara pembiakan haiwan"></canvas>
+        <p class="muted" style="font-size:14px" id="chartNote">Biru = Bertelur, Hijau = Beranak. Lihat haiwan yang berkongsi habitat yang sama!</p>
+      </div>
+    </div>
+
+    <!-- 3 Soalan Renung "Apa yang berubah apabila..." -->
+    <div class="card" id="roQ"></div>
+
+    <!-- Jawapan Suara / Bertulis dengan semakan kata kunci mengikut soalan -->
+    <div class="card">
+      <h3>Jawapan suara atau bertulis: Apa yang berubah apabila…?</h3>
+      <div class="opts" id="roTopicPick"></div>
+      <p id="roPromptText" style="font-weight:700"></p>
+      <textarea id="roText" placeholder="Tulis jawapan kamu atau tekan butang mikrofon dan bercakap."></textarea>
+      <div class="row">
+        <button class="mic" id="roMic" type="button">🎤 Cakap</button>
+        <button class="btn sm" id="roCheck" type="button">Semak refleksi</button>
+        <span class="muted" id="roMicStat" style="font-size:14px"></span>
+      </div>
+      <div id="roTxtFb"></div>
+    </div>
+    <div class="row"><button class="btn" data-go="2">Teruskan ke Faham</button></div>
+  </section>
+
+  <!-- FASA 3: FAHAM -->
+  <section class="panel" data-p="2" id="p2" hidden>
+    <span class="eyebrow">Fasa 3 · Faham (konsep abstrak)</span>
+    <div class="guide"><span class="av">RD</span><p><b class="who">Renjer Dani</b>Syabas! Semua haiwan membiak supaya spesiesnya tidak pupus. Mari namakan konsep utama, istilah penting, dan uji kefahaman kamu dengan kuiz AI Adaptif.</p></div>
+
+    <div class="formula">Dua Cara Haiwan Membiak: BERTELUR &amp; BERANAK</div>
+    <p>Semua haiwan membiak untuk menghasilkan anak supaya spesiesnya tidak pupus. Tempat tinggal (habitat), kebolehan terbang, dan saiz badan <b>tidak menentukan</b> cara pembiakan haiwan.</p>
+
+    <div class="concept-grid">
+      <div class="concept-box">
+        <b class="ctitle">Konsep A · Dua Cara Pembiakan</b>
+        <p><b>Bertelur:</b> Anak berkembang di dalam telur di luar badan ibu dan menetas (contoh: ayam, itik, burung, penyu, buaya, katak, kebanyakan ikan, kebanyakan ular, rama-rama, nyamuk).</p>
+        <p style="margin-top:6px"><b>Beranak:</b> Anak berkembang di dalam badan ibu, dilahirkan hidup dan kebanyakannya menyusukan anak (contoh: kucing, lembu, kambing, arnab, gajah, manusia, ikan paus, ikan lumba-lumba, kelawar).</p>
+      </div>
+      <div class="concept-box">
+        <b class="ctitle">Konsep B · Habitat, Terbang &amp; Saiz Bukan Penentu</b>
+        <p>Tidak semua haiwan air bertelur (ikan paus &amp; ikan lumba-lumba beranak). Tidak semua haiwan terbang bertelur (kelawar beranak). Saiz bukan penentu (buaya besar tetapi bertelur; tikus kecil tetapi beranak).</p>
+      </div>
+      <div class="concept-box">
+        <b class="ctitle">Konsep C · Cara Anak Dilahirkan &amp; Kes Khas</b>
+        <p>Ikan paus ialah mamalia (beranak, menyusukan anak, bernafas dengan paru-paru). Ikan gapi beranak. <b>Platipus</b> dan <b>landak berduri (ekidna)</b> ialah mamalia yang bertelur tetapi tetap menyusukan anaknya.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Istilah Penting</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Istilah</th><th>Maksud</th></tr></thead>
+          <tbody>
+            <tr><td><b>Membiak</b></td><td>Menghasilkan anak atau zuriat.</td></tr>
+            <tr><td><b>Bertelur</b></td><td>Menghasilkan telur; anak berkembang di dalam telur di luar badan ibu.</td></tr>
+            <tr><td><b>Beranak</b></td><td>Melahirkan anak yang hidup; anak berkembang di dalam badan ibu.</td></tr>
+            <tr><td><b>Menetas</b></td><td>Anak haiwan keluar daripada telur.</td></tr>
+            <tr><td><b>Menyusukan</b></td><td>Ibu memberi susu kepada anaknya.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Padankan percubaan Alami kamu dengan konsep</h3>
+      <div class="opts" id="mapPick"></div>
+      <div class="map" id="mapBox"></div>
+      <p id="mapNote"></p>
+    </div>
+
+    <div class="card">
+      <h3>Pecahkan 3 salah faham biasa murid</h3>
+      <canvas id="scale" style="width:100%;height:175px" aria-label="Rajah perbandingan 3 salah faham: laut, terbang, dan saiz"></canvas>
+      <p class="muted" style="font-size:14px">Fakta menarik: Telur penyu yang menetas di pantai yang lebih panas lebih banyak menjadi penyu betina.</p>
+    </div>
+
+    <!-- Penerangan suara / bertulis fasa Faham -->
+    <div class="card">
+      <h3>Terangkan dengan suara sendiri</h3>
+      <p class="muted">Mengapakah ikan paus dan kelawar dikelaskan sebagai haiwan beranak, bukan bertelur?</p>
+      <textarea id="acText" placeholder="Tekan mikrofon dan terangkan, atau taip di sini."></textarea>
+      <div class="row">
+        <button class="mic" id="acMic" type="button">🎤 Cakap</button>
+        <button class="btn sm" id="acCheck" type="button">Semak penerangan</button>
+        <span class="muted" id="acMicStat" style="font-size:14px"></span>
+      </div>
+      <div id="acFb"></div>
+    </div>
+
+    <!-- Kuiz AI Adaptif menggunakan pustaka AIAdaptif (elemen kosong) -->
+    <div class="card">
+      <h3>Uji kefahaman (Kuiz AI Adaptif)</h3>
+      <div id="kuizAdaptif"></div>
+    </div>
+
+    <div class="row"><button class="btn" data-go="3">Teruskan ke Cuba</button></div>
+  </section>
+
+  <!-- FASA 4: CUBA -->
+  <section class="panel" data-p="3" id="p3" hidden>
+    <span class="eyebrow">Fasa 4 · Cuba (uji kaji aktif)</span>
+    <div class="guide"><span class="av">RD</span><p><b class="who">Renjer Dani</b>Kini 3 haiwan baharu menanti kamu! <b>Ramal dahulu</b> cara pembiakannya (Bertelur atau Beranak), kemudian tekan <b>Uji</b> untuk menyemak hasil sebenar.</p></div>
+
+    <!-- Panel cadangan aras AI Adaptif dalam fasa Cuba -->
+    <div id="cubaAiaBox"></div>
+
+    <div class="chal" id="chalList"></div>
+
+    <div class="card">
+      <h3 id="cTitle"></h3>
+      <p id="cDesc"></p>
+      <div class="lab"><canvas id="cv2" style="height:260px" aria-label="Paparan kad cabaran haiwan baharu"></canvas></div>
+      <div id="cAsk"></div>
+      <div class="row"><button class="btn" id="cTest" type="button">Uji Ramalan</button></div>
+      <div id="cFb"></div>
+    </div>
+
+    <div class="card">
+      <h3>Bukti: pengalaman menjadi pengetahuan</h3>
+      <div class="evidence">
+        <div><b id="evDone">0/3</b>cabaran selesai</div>
+        <div><b id="evAcc">–</b>ramalan tepat</div>
+        <div><b id="evCards">0/8</b>kad Alami tepat</div>
+        <div><b id="evStage">Sederhana</b>tahap AI Adaptif</div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+
+/* ===== Penyimpanan kemajuan tempatan (localStorage) ===== */
+const KEY="pengelas-haiwan-t4-v1";
+let S={};
+try{ S=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ S={}; }
+S.stars=S.stars||0;
+S.badges=S.badges||[];
+S.log=S.log||[];         // rekod percubaan pengelasan di fasa Alami
+S.solved=S.solved||{};   // id haiwan yang telah dikelaskan dengan betul
+S.mis=S.mis||{};         // misi Alami yang selesai
+S.phase=S.phase||0;
+S.done=S.done||{};       // fasa yang selesai
+S.chal=S.chal||{};       // cabaran Cuba yang selesai
+S.preds=S.preds||[];     // rekod ketepatan ramalan di fasa Cuba
+S.roTexts=S.roTexts||{}; // jawapan refleksi fasa Renung mengikut 3 soalan
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
+
+let tT;
+function toast(t){
+  const e=$("#toast");
+  e.textContent=t;
+  e.classList.add("show");
+  clearTimeout(tT);
+  tT=setTimeout(()=>e.classList.remove("show"),2700);
+}
+const PRAISE=["Hebat!","Syabas!","Bagus sekali!","Tepat!","Cemerlang!"];
+const pr=()=>PRAISE[Math.floor(Math.random()*PRAISE.length)];
+function star(n){
+  S.stars+=n;
+  save();
+  $("#stars").textContent="★ "+S.stars;
+}
+
+/* ===== Sokongan Dialog (Oinas-Kukkonen & Harjumaa, 2009): pencetus, peringatan, cadangan, pujian, ganjaran ===== */
+const SD_L={pencetus:"Pencetus",peringatan:"Peringatan",cadangan:"Cadangan",pujian:"Pujian",ganjaran:"Ganjaran"};
+const SD_IH=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");
+const sdChip=t=>`<span class="sd sd-${t}">${SD_L[t]}</span> `;
+
+function sd(type,html){
+  const validType=SD_L[type]?type:"cadangan";
+  const p=document.querySelector('.panel:not([hidden]) .guide p');
+  if(!p)return;
+  let t=p.querySelector('span[id]');
+  if(!t){
+    const who=p.querySelector('.who');
+    const rest=[...p.childNodes].filter(n=>n!==who);
+    t=document.createElement('span');
+    t.id="sdg"+Math.random().toString(36).slice(2,7);
+    rest.forEach(n=>t.appendChild(n));
+    p.appendChild(t);
+  }
+  SD_IH.set.call(t,sdChip(validType)+html);
+}
+
+// Auto-label mesej watak dalam fasa Alami jika ditetapkan secara terus
+(function(){
+  const g=document.getElementById("g0");
+  if(!g)return;
+  Object.defineProperty(g,"innerHTML",{
+    configurable:true,
+    get(){ return SD_IH.get.call(g); },
+    set(v){ v=String(v); SD_IH.set.call(g,v.startsWith('<span class="sd ')?v:sdChip("cadangan")+v); }
+  });
+  Object.defineProperty(g,"textContent",{
+    configurable:true,
+    get(){ return g.innerText; },
+    set(v){ SD_IH.set.call(g,sdChip("cadangan")+String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;")); }
+  });
+})();
+
+function badgeUI(){
+  const b=document.getElementById("badges");
+  if(b)b.textContent="🏅 "+S.badges.length;
+}
+function award(name){
+  if(S.badges.includes(name))return;
+  S.badges.push(name);
+  save();
+  badgeUI();
+  sd("ganjaran",`Tahniah! Kamu menerima lencana <b>${name}</b>.`);
+  toast("🏅 Ganjaran: lencana "+name);
+}
+document.addEventListener("DOMContentLoaded",badgeUI);
+setTimeout(badgeUI,0);
+setTimeout(()=>{
+  const b=document.getElementById("badges");
+  if(b)b.onclick=()=>toast(S.badges.length?"Lencana kamu: "+S.badges.join(", "):"Belum ada lencana. Selesaikan misi dan cabaran untuk mendapatkannya.");
+},0);
+
+// Peringatan automatik selepas 25 saat tiada tindakan
+function sdIdle(getMsg){
+  let last=Date.now(), sent=false;
+  ["pointerdown","keydown","input"].forEach(ev=>document.addEventListener(ev,()=>{ last=Date.now(); sent=false; },true));
+  setInterval(()=>{
+    if(sent||document.hidden||Date.now()-last<25000)return;
+    const m=getMsg();
+    if(!m)return;
+    sent=true;
+    sd("peringatan",m);
+    toast("Peringatan: "+m.replace(/<[^>]+>/g,""));
+  },5000);
+}
+
+// Penyemak jawapan bertulis / suara berdasarkan kata kunci
+function sdCheck(text,K,fbEl){
+  const t=(text||"").toLowerCase();
+  if(t.trim().length<6){
+    fbEl.innerHTML='<div class="fb info">Tulis atau cakap satu atau dua ayat dahulu sebelum menyemak.</div>';
+    sd("cadangan","Cuba terangkan dalam satu atau dua ayat menggunakan suara atau papan kekunci.");
+    return 0;
+  }
+  const got=K.filter(([,re])=>re.test(t)).map(([k])=>k);
+  const miss=K.filter(([,re])=>!re.test(t)).map(([k])=>k);
+  const good=got.length>=Math.min(2,K.length);
+  fbEl.innerHTML=`<div class="fb ${good?"ok":"info"}">${good?pr()+" Idea betul yang disebut: ":"Idea yang dikesan: "}<b>${got.join(", ")||"belum ada kata kunci utama"}</b>.${miss.length?" Idea yang tertinggal — cuba tambah tentang: <b>"+miss.join(", ")+"</b>.":" Lengkap dan tepat!"}</div>`;
+  if(good)sd("pujian",`${pr()} Jawapan kamu menyentuh ${got.join(", ")}.`+(miss.length?` Cuba tambah juga tentang ${miss[0]}.`:""));
+  else sd("cadangan","Cuba kaitkan jawapan kamu dengan: "+miss.join(", ")+".");
+  return got.length;
+}
+
+// Label mesej watak sedia ada apabila fasa dibuka
+function sdTag(type){
+  const p=document.querySelector('.panel:not([hidden]) .guide p');
+  if(!p)return;
+  let t=p.querySelector('span[id]');
+  if(t){
+    if(!t.querySelector('.sd'))SD_IH.set.call(t,sdChip(type)+SD_IH.get.call(t));
+    return;
+  }
+  const who=p.querySelector('.who');
+  const rest=[...p.childNodes].filter(n=>n!==who);
+  t=document.createElement('span');
+  t.id="sdg"+Math.random().toString(36).slice(2,7);
+  rest.forEach(n=>t.appendChild(n));
+  p.appendChild(t);
+  t.insertAdjacentHTML('afterbegin',sdChip(type));
+}
+
+// Panel misi fasa Alami
+let MSEL=null;
+function misUI(el,MIS,done,opt){
+  opt=opt||{};
+  const n=MIS.filter(m=>done[m.id]).length;
+  if(el._n!==n){ el._n=n; MSEL=null; }
+  const cur=MIS.find(m=>!done[m.id]), f=MIS.find(m=>m.id===MSEL)||cur;
+  let h;
+  if(!f){
+    h=`<div class="mcur all"><span class="mlab">Semua ${MIS.length} misi selesai ✓</span><b>Tahniah! Teruskan ke fasa 2 Renung untuk mencari corak.</b><button class="btn ghost sm mreset" type="button">🔄 Mahu cuba lagi dari awal?</button></div>`;
+  }else{
+    const i=MIS.indexOf(f), st=opt.started&&opt.started();
+    h=`<div class="mcur ${done[f.id]?"isdone":""}"><span class="mlab">🎯 Misi ${i+1} daripada ${MIS.length}${done[f.id]?" · selesai ✓":f===cur?" · sekarang":""}</span><b class="mt">${f.t}</b>${f.h?`<p>💡 <b>Cara:</b> ${f.h}</p>`:""}${!st&&opt.start?`<button class="btn sm mgo">▶ Mula misi ini</button>`:""}</div>`;
+  }
+  h+=`<div class="mdots" role="group" aria-label="Pilih misi">${MIS.map((m,i)=>`<button class="${done[m.id]?"done":""} ${f&&m.id===f.id?"on":""}" data-m="${m.id}" aria-label="Misi ${i+1}">${i+1}${done[m.id]?" ✓":""}</button>`).join("")}<span>${n}/${MIS.length} selesai</span></div>`;
+  el.innerHTML=h;
+  el.classList.add("mpanel");
+  el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ MSEL=b.dataset.m; misUI(el,MIS,done,opt); });
+  const rs=el.querySelector(".mreset");
+  if(rs)rs.onclick=()=>{ if(window.resetApp){ window.resetApp(); rs.textContent="Tekan 🔄 di atas sekali lagi untuk sahkan"; } };
+  const g=el.querySelector(".mgo");
+  if(g)g.onclick=()=>{ opt.start(); misUI(el,MIS,done,opt); };
+}
+
+$("#stars").textContent="★ "+S.stars;
+
+/* ================= DATA DARIPADA JADUAL PERANCANGAN (LAMPIRAN A) ================= */
+const ANIMALS=[
+  {id:"ayam",nama:"Ayam",emoji:"🐓",habitat:"Darat",kumpulan:"darat",cara:"bertelur",
+   petunjuk:"Ibu ayam mengeram telur sehingga menetas.",
+   okMsg:"Tepat! Ayam bertelur. Ibu ayam mengeram telur sehingga menetas.",
+   badMsg:"Cuba lagi. Perhatikan petunjuk: ibu ayam mengeram telur sehingga menetas."},
+  {id:"kucing",nama:"Kucing",emoji:"🐱",habitat:"Darat",kumpulan:"darat",cara:"beranak",
+   petunjuk:"Anak kucing menyusu daripada ibunya.",
+   okMsg:"Tepat! Kucing beranak. Anak kucing menyusu daripada ibunya.",
+   badMsg:"Cuba lagi. Anak kucing dilahirkan hidup dan menyusu daripada ibunya."},
+  {id:"paus",nama:"Ikan paus",emoji:"🐋",habitat:"Laut",kumpulan:"air",cara:"beranak",
+   petunjuk:"Walaupun hidup di laut, ikan paus menyusukan anaknya.",
+   okMsg:"Tepat! Walaupun hidup di laut, ikan paus ialah mamalia yang beranak, menyusukan anaknya dan bernafas dengan paru-paru.",
+   badMsg:"Awas salah faham! Tidak semua haiwan air bertelur. Walaupun hidup di laut, ikan paus beranak dan menyusukan anaknya."},
+  {id:"katak",nama:"Katak",emoji:"🐸",habitat:"Air dan darat",kumpulan:"air",cara:"bertelur",
+   petunjuk:"Telur katak menetas menjadi berudu di dalam air.",
+   okMsg:"Tepat! Katak bertelur. Telur katak menetas menjadi berudu di dalam air.",
+   badMsg:"Cuba lagi. Telur katak berkembang di luar badan ibu dan menetas menjadi berudu di dalam air."},
+  {id:"kelawar",nama:"Kelawar",emoji:"🦇",habitat:"Udara (gua, pokok)",kumpulan:"udara",cara:"beranak",
+   petunjuk:"Walaupun boleh terbang, kelawar menyusukan anaknya.",
+   okMsg:"Tepat! Walaupun boleh terbang, kelawar beranak dan menyusukan anaknya.",
+   badMsg:"Awas salah faham! Tidak semua haiwan yang boleh terbang bertelur. Kelawar beranak dan menyusukan anaknya."},
+  {id:"penyu",nama:"Penyu",emoji:"🐢",habitat:"Laut",kumpulan:"air",cara:"bertelur",
+   petunjuk:"Penyu naik ke pantai untuk bertelur di dalam pasir.",
+   okMsg:"Tepat! Penyu bertelur. Penyu naik ke pantai untuk bertelur di dalam pasir.",
+   badMsg:"Cuba lagi. Penyu hidup di laut tetapi naik ke pantai untuk bertelur di dalam pasir."},
+  {id:"lembu",nama:"Lembu",emoji:"🐄",habitat:"Darat",kumpulan:"darat",cara:"beranak",
+   petunjuk:"Lembu biasanya melahirkan seekor anak, dan anaknya menyusu.",
+   okMsg:"Tepat! Lembu beranak. Lembu biasanya melahirkan seekor anak, dan anaknya menyusu.",
+   badMsg:"Cuba lagi. Lembu biasanya melahirkan seekor anak yang hidup dan anaknya menyusu."},
+  {id:"ramarama",nama:"Rama-rama",emoji:"🦋",habitat:"Darat dan udara",kumpulan:"udara",cara:"bertelur",
+   petunjuk:"Telur menetas menjadi ulat, kemudian kepompong.",
+   okMsg:"Tepat! Rama-rama bertelur. Telur menetas menjadi ulat, kemudian kepompong.",
+   badMsg:"Cuba lagi. Rama-rama menghasilkan telur yang menetas menjadi ulat, kemudian kepompong."}
+];
+
+// Jadual Peraturan 16 Gabungan Tetap (8 haiwan x 2 pilihan)
+const RULES={};
+ANIMALS.forEach(a=>{
+  RULES[a.id+"|bertelur"]={ok:a.cara==="bertelur",msg:a.cara==="bertelur"?a.okMsg:a.badMsg};
+  RULES[a.id+"|beranak"]={ok:a.cara==="beranak",msg:a.cara==="beranak"?a.okMsg:a.badMsg};
+});
+
+/* ================= NAVIGASI FASA KOLB ================= */
+function go(p){
+  try{ if(p!==0&&window.__handOff)window.__handOff(); }catch(e){}
+  S.phase=p;
+  save();
+  $$(".panel").forEach(x=>x.hidden=+x.dataset.p!==p);
+  $$(".phb").forEach(b=>b.setAttribute("aria-current",+b.dataset.p===p));
+  $$(".phb").forEach(b=>b.classList.toggle("done",!!S.done[b.dataset.p]));
+  window.scrollTo({top:0,behavior:"smooth"});
+  setTimeout(()=>sdTag(["pencetus","pencetus","pencetus","pencetus"][p]),0);
+  if(p===0){ T.size(); holdPos(); }
+  if(p===1)renderRO();
+  if(p===2)renderAC();
+  if(p===3)renderAE();
+}
+$$(".phb").forEach(b=>b.onclick=()=>go(+b.dataset.p));
+$$("[data-go]").forEach(b=>b.onclick=()=>{ S.done[S.phase]=true; go(+b.dataset.go); });
+
+/* ================= UTILITI KANVAS ================= */
+function sizeCanvas(c){
+  const r=c.getBoundingClientRect();
+  if(!r.width)return;
+  const d=window.devicePixelRatio||1;
+  c.width=r.width*d;
+  c.height=r.height*d;
+  c.getContext("2d").setTransform(d,0,0,d,0,0);
+}
+function roundRectPath(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function wrapText(ctx,text,x,y,maxW,lh){
+  const words=text.split(" ");
+  let line="", yy=y;
+  for(let n=0;n<words.length;n++){
+    const test=line+words[n]+" ";
+    if(ctx.measureText(test).width>maxW&&n>0){
+      ctx.fillText(line.trim(),x,yy);
+      line=words[n]+" ";
+      yy+=lh;
+    }else line=test;
+  }
+  if(line.trim())ctx.fillText(line.trim(),x,yy);
+}
+
+/* ================= FASA 1: ALAMI (KAD AR PENGELAS HAIWAN) ================= */
+let started=false;
+let showHintAR=true;
+let curAnimalIdx=0;
+
+const T={
+  cv:$("#cv"),
+  x:null, y:null,
+  vx:0, vy:0,
+  targetX:null, targetY:null, targetZone:null,
+  state:"held", // held | drag | drop | rest
+  drag:false,
+  size(){ sizeCanvas(this.cv); }
+};
+
+function curAnimal(){ return ANIMALS[curAnimalIdx]||ANIMALS[0]; }
+
+const MIS=[
+  {id:"m1",t:"Misi 1 – Kenali Haiwan Darat: Kelaskan kad Ayam, Kucing, dan Lembu.",
+   h:"Pilih kad <b>Ayam</b>, <b>Kucing</b> dan <b>Lembu</b> di atas, kemudian seret setiap kad ke zon Bertelur atau Beranak.",
+   check:()=>["ayam","kucing","lembu"].every(id=>S.solved[id])},
+  {id:"m2",t:"Misi 2 – Penghuni Air & Pantai: Kelaskan kad Ikan paus, Penyu, dan Katak.",
+   h:"Pilih kad <b>Ikan paus</b>, <b>Penyu</b> dan <b>Katak</b>. Baca petunjuk AR dengan teliti sebelum mengelaskannya!",
+   check:()=>["paus","penyu","katak"].every(id=>S.solved[id])},
+  {id:"m3",t:"Misi 3 – Penghuni Udara: Kelaskan kad Kelawar dan Rama-rama.",
+   h:"Pilih kad <b>Kelawar</b> dan <b>Rama-rama</b>. Adakah kedua-dua haiwan yang boleh terbang ini bertelur?",
+   check:()=>["kelawar","ramarama"].every(id=>S.solved[id])},
+  {id:"m4",t:"Misi 4 – Rekod Lengkap Pengelasan: Kelaskan kesemua 8 kad AR dengan betul.",
+   h:"Pastikan kesemua 8 kad haiwan bertanda ✓ untuk membuka jadual perbandingan lengkap di fasa Renung.",
+   check:()=>ANIMALS.every(a=>S.solved[a.id])}
+];
+
+function renderMissions(){
+  misUI($("#missions"),MIS,S.mis,{
+    started:()=>started,
+    start:()=>{ if(!started)$("#startBtn").click(); }
+  });
+}
+
+function renderPicker(){
+  $("#animalPicker").innerHTML=ANIMALS.map((a,i)=>`<button type="button" class="chip ${S.solved[a.id]?"done":""}" data-idx="${i}" aria-pressed="${i===curAnimalIdx}">${a.emoji} ${a.nama}${S.solved[a.id]?" ✓":""}</button>`).join("");
+  $$("#animalPicker button").forEach(b=>b.onclick=()=>{
+    curAnimalIdx=+b.dataset.idx;
+    updateAnimalHUD();
+    holdPos();
+    renderPicker();
+    if(started)sd("pencetus",`Kad dipilih: <b>${curAnimal().nama}</b> (${curAnimal().habitat}). Seret ke zon Bertelur atau Beranak.`);
+  });
+}
+
+function updateAnimalHUD(){
+  const a=curAnimal();
+  $("#hAnimal").textContent=`Kad: ${a.emoji} ${a.nama}`;
+  $("#hHab").textContent=showHintAR?`Habitat: ${a.habitat}`:"Petunjuk AR disembunyikan";
+}
+
+$("#hintToggle").onclick=function(){
+  showHintAR=!showHintAR;
+  this.setAttribute("aria-pressed",String(showHintAR));
+  this.textContent=showHintAR?"👁️ Petunjuk AR: Papar":"🙈 Petunjuk AR: Sembunyi";
+  updateAnimalHUD();
+};
+
+function zoneGeom(c){
+  const w=c.clientWidth, h=c.clientHeight;
+  const pad=14, gap=14;
+  const zTop=Math.round(h*0.56), zH=h-zTop-pad;
+  const zW=(w-pad*2-gap)/2;
+  const cardW=Math.min(260,Math.max(185,w*0.48)), cardH=showHintAR?118:90;
+  return {
+    w, h, cardW, cardH,
+    egg:{x:pad,y:zTop,w:zW,h:zH,cx:pad+zW/2,cy:zTop+zH/2},
+    live:{x:pad+zW+gap,y:zTop,w:zW,h:zH,cx:pad+zW+gap+zW/2,cy:zTop+zH/2}
+  };
+}
+
+function holdPos(){
+  const g=zoneGeom(T.cv);
+  T.x=g.w/2;
+  T.y=Math.max(g.cardH/2+42, g.egg.y/2+10);
+  T.state="held";
+  T.targetZone=null;
+}
+
+function hitZone(x,y,g){
+  if(y>=g.egg.y-18){
+    if(x>=g.egg.x&&x<=g.egg.x+g.egg.w)return "bertelur";
+    if(x>=g.live.x&&x<=g.live.x+g.live.w)return "beranak";
+  }
+  return null;
+}
+
+function triggerClassify(choice){
+  if(!started){
+    toast("Pilih cara bermula dahulu (butang ✋ atau 📷)");
+    return;
+  }
+  const g=zoneGeom(T.cv);
+  const z=choice==="bertelur"?g.egg:g.live;
+  T.targetZone=choice;
+  T.targetX=z.cx;
+  T.targetY=z.cy;
+  T.state="drop";
+}
+
+$("#startBtn").onclick=()=>{
+  started=true;
+  $("#startBtn").hidden=true;
+  sd("pencetus","Misi 1 bermula! Pilih kad Ayam, Kucing atau Lembu, kemudian seret ke zon <b>Bertelur</b> atau <b>Beranak</b>.");
+  toast("Misi 1 dimulakan");
+  renderMissions();
+};
+$("#btnEgg").onclick=()=>triggerClassify("bertelur");
+$("#btnLive").onclick=()=>triggerClassify("beranak");
+$("#resetBtn").onclick=holdPos;
+
+function evaluateClassification(choice){
+  const a=curAnimal();
+  const rule=RULES[a.id+"|"+choice];
+  const ok=rule.ok;
+  // Rekod dalam log percubaan
+  S.log.push({id:a.id,nama:a.nama,habitat:a.habitat,pilihan:choice,betul:a.cara,ok,petunjuk:a.petunjuk});
+  if(S.log.length>40)S.log.shift();
+
+  let msg=rule.msg;
+  if(ok){
+    const firstTime=!S.solved[a.id];
+    S.solved[a.id]=true;
+    star(firstTime?2:1);
+
+    // Semak misi yang baru selesai
+    let newlyDone=null;
+    for(const m of MIS){
+      if(!S.mis[m.id]&&m.check()){
+        S.mis[m.id]=true;
+        star(2);
+        newlyDone=m;
+      }
+    }
+
+    const left=MIS.filter(m=>!S.mis[m.id]).length;
+    if(newlyDone){
+      sd("pujian",`${pr()} ${msg} <b>${newlyDone.t.split(":")[0]} selesai!</b>`);
+    }else{
+      sd("pujian",`${pr()} ${msg}`);
+    }
+
+    // Cadangkan kad seterusnya yang belum selesai
+    const nextIdx=ANIMALS.findIndex(x=>!S.solved[x.id]);
+    $("#fb0").innerHTML=`<div class="fb ok"><b>${pr()}</b> ${msg} ${nextIdx>=0?`<button class="btn sm" style="margin-left:8px" id="nextCardBtn">Kad seterusnya: ${ANIMALS[nextIdx].emoji} ${ANIMALS[nextIdx].nama}</button>`:""}</div>`+
+      (left===0?`<div class="fb info" style="margin-top:8px"><b>Semua 4 misi dan 8 kad AR selesai!</b> Mari lihat corak data kamu dalam fasa Renung. <button class="btn sm" style="--c:var(--ro)" id="toRO">Ke Renung</button></div>`:"");
+
+    const nb=$("#nextCardBtn");
+    if(nb)nb.onclick=()=>{ curAnimalIdx=nextIdx; updateAnimalHUD(); holdPos(); renderPicker(); };
+    if(left===0){
+      S.done[0]=true;
+      award("Renjer Pengelas");
+      const b=$("#toRO");
+      if(b)b.onclick=()=>go(1);
+    }
+  }else{
+    sd("cadangan",msg);
+    $("#fb0").innerHTML=`<div class="fb bad"><b>Belum tepat.</b> ${msg}</div>`;
+    setTimeout(()=>{ if(T.state==="rest")holdPos(); },900);
+  }
+  renderPicker();
+  renderMissions();
+  save();
+}
+
+function drawZones(ctx,g,hover){
+  const drawZ=(z,title,sub,emoji,colBg,colBrd,active)=>{
+    ctx.save();
+    roundRectPath(ctx,z.x,z.y,z.w,z.h,16);
+    ctx.fillStyle=active?colBg.replace("0.82","0.96"):colBg;
+    ctx.fill();
+    ctx.lineWidth=active?4:2.5;
+    ctx.setLineDash(active?[]:[8,6]);
+    ctx.strokeStyle=colBrd;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.textAlign="center";
+    ctx.fillStyle="#1B2430";
+    ctx.font="32px sans-serif";
+    ctx.fillText(emoji,z.cx,z.y+46);
+    ctx.font="800 18px 'Bricolage Grotesque',sans-serif";
+    ctx.fillStyle=colBrd;
+    ctx.fillText(title,z.cx,z.y+74);
+    ctx.font="600 13px 'Atkinson Hyperlegible',sans-serif";
+    ctx.fillStyle="#495057";
+    wrapText(ctx,sub,z.cx,z.y+96,z.w-20,17);
+    ctx.restore();
+  };
+  drawZ(g.egg,"BERTELUR","Anak berkembang dalam telur di luar badan ibu","🥚","rgba(225,238,251,0.82)","#1864AB",hover==="bertelur");
+  drawZ(g.live,"BERANAK","Anak berkembang dalam badan ibu & lahir hidup","🍼","rgba(227,244,230,0.82)","#2B8A3E",hover==="beranak");
+}
+
+function drawAnimalCard(ctx,x,y,g,a){
+  const w=g.cardW, h=g.cardH;
+  ctx.save();
+  ctx.shadowColor="rgba(27,36,48,0.18)";
+  ctx.shadowBlur=14;
+  ctx.shadowOffsetY=5;
+  roundRectPath(ctx,x-w/2,y-h/2,w,h,16);
+  ctx.fillStyle="#FFFFFF";
+  ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.shadowOffsetY=0;
+  ctx.lineWidth=S.solved[a.id]?3:2.5;
+  ctx.strokeStyle=S.solved[a.id]?"#2B8A3E":"#D9480F";
+  ctx.stroke();
+
+  // Emoji & nama
+  ctx.textAlign="center";
+  ctx.font="36px sans-serif";
+  ctx.fillText(a.emoji,x,y-h/2+40);
+  ctx.fillStyle="#1B2430";
+  ctx.font="800 18px 'Bricolage Grotesque',sans-serif";
+  ctx.fillText(a.nama+(S.solved[a.id]?" ✓":""),x,y-h/2+64);
+
+  if(showHintAR){
+    ctx.fillStyle="#0B7285";
+    ctx.font="700 12px 'Atkinson Hyperlegible',sans-serif";
+    ctx.fillText("Habitat: "+a.habitat,x,y-h/2+82);
+    ctx.fillStyle="#495057";
+    ctx.font="400 11.5px 'Atkinson Hyperlegible',sans-serif";
+    wrapText(ctx,a.petunjuk,x,y-h/2+98,w-18,14);
+  }else{
+    ctx.fillStyle="#5B6675";
+    ctx.font="600 12px 'Atkinson Hyperlegible',sans-serif";
+    ctx.fillText("Seret ke Bertelur atau Beranak",x,y-h/2+82);
+  }
+  ctx.restore();
+}
+
+let last=performance.now();
+function loop(t){
+  const dt=Math.min(0.05,(t-last)/1000);
+  last=t;
+  const c=T.cv, ctx=c.getContext("2d"), g=zoneGeom(c);
+  if(!g.w){ requestAnimationFrame(loop); return; }
+  if(T.x==null)holdPos();
+
+  ctx.clearRect(0,0,g.w,g.h);
+
+  // Animasi jatuh/masuk ke zon apabila dilepaskan
+  if(T.state==="drop"){
+    const dx=T.targetX-T.x, dy=T.targetY-T.y;
+    T.x+=dx*Math.min(1,dt*14);
+    T.y+=dy*Math.min(1,dt*14);
+    if(Math.hypot(dx,dy)<4){
+      T.x=T.targetX; T.y=T.targetY;
+      T.state="rest";
+      evaluateClassification(T.targetZone);
+    }
+  }
+
+  const hover=(T.state==="drag"||T.state==="drop")?hitZone(T.x,T.y,g):null;
+  drawZones(ctx,g,hover);
+  drawAnimalCard(ctx,T.x,T.y,g,curAnimal());
+
+  trackHand();
+  if(hand.on&&hand.pts)hand.draw(ctx,t);
+
+  if(!started){
+    ctx.fillStyle="rgba(27,36,48,.58)";
+    ctx.fillRect(0,0,g.w,g.h);
+    ctx.fillStyle="#fff";
+    ctx.font="800 21px 'Bricolage Grotesque',sans-serif";
+    ctx.textAlign="center";
+    ctx.fillText("Pilih cara bermula di atas (✋ atau 📷)",g.w/2,g.h/2);
+  }
+  requestAnimationFrame(loop);
+}
+
+function ppos(e){
+  const r=T.cv.getBoundingClientRect();
+  return {x:e.clientX-r.left,y:e.clientY-r.top};
+}
+T.cv.addEventListener("pointerdown",e=>{
+  if(!started)return;
+  const p=ppos(e), g=zoneGeom(T.cv);
+  if(Math.abs(p.x-T.x)<g.cardW/2+14&&Math.abs(p.y-T.y)<g.cardH/2+14){
+    T.cv.setPointerCapture(e.pointerId);
+    T.state="drag";
+    T.drag=true;
+  }
+});
+T.cv.addEventListener("pointermove",e=>{
+  if(!T.drag)return;
+  const p=ppos(e), g=zoneGeom(T.cv);
+  T.x=Math.max(g.cardW/2,Math.min(g.w-g.cardW/2,p.x));
+  T.y=Math.max(g.cardH/2,Math.min(g.h-g.cardH/2,p.y));
+});
+const up=()=>{
+  if(!T.drag)return;
+  T.drag=false;
+  const g=zoneGeom(T.cv);
+  const z=hitZone(T.x,T.y,g);
+  if(z)triggerClassify(z);
+  else holdPos();
+};
+T.cv.addEventListener("pointerup",up);
+T.cv.addEventListener("pointercancel",up);
+
+/* ===== Modul tangan AI (MediaPipe Hands): kamera, 21 titik sendi, cubit ===== */
+const HAND_LINKS=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+function camErr(e){
+  const n=e&&e.name||"", m=e&&e.message||String(e);
+  if(n==="NotAllowedError"||n==="SecurityError")return "kebenaran kamera disekat. Klik ikon 🔒 atau ⚙ di sebelah kiri bar alamat → Kamera → Benarkan, kemudian muat semula halaman";
+  if(n==="NotReadableError"||n==="TrackStartError"||/could not start|in use/i.test(m))return "kamera sedang digunakan aplikasi lain (contohnya Google Meet, Zoom atau tab lain). Tutup aplikasi itu atau matikan kamera di sana, kemudian cuba lagi";
+  if(n==="NotFoundError"||n==="OverconstrainedError")return "tiada kamera dijumpai pada peranti ini";
+  if(/import|fetch|network|Failed to load/i.test(m))return "AI pengesan tangan gagal dimuat. Semak sambungan internet";
+  return m;
+}
+async function makeLandmarker(vision,fs){
+  const opt=d=>({
+    baseOptions:{
+      modelAssetPath:"https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+      delegate:d
+    },
+    runningMode:"VIDEO",
+    numHands:1
+  });
+  try{ return await vision.HandLandmarker.createFromOptions(fs,opt("GPU")); }
+  catch(e){ return await vision.HandLandmarker.createFromOptions(fs,opt("CPU")); }
+}
+function makeHand(box,video){
+  const H={on:false,pts:null,x:null,y:null,pinch:false,was:false,hl:null,lastT:-1};
+  H.start=async(stat)=>{ H.cancel=false; H.starting=true; try{ await H._start(stat); }finally{ H.starting=false; } };
+  const CX=()=>{ if(H.cancel)throw new Error("dibatalkan"); };
+  H._start=async(stat)=>{
+    if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
+      throw new Error("kamera memerlukan pautan https dan pelayar yang menyokong kamera");
+    stat("Membuka kamera…");
+    let stream;
+    try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:640,height:480},audio:false}); }
+    catch(e){ throw new Error(camErr(e)); }
+    if(H.cancel){ stream.getTracks().forEach(t=>t.stop()); CX(); }
+    video.srcObject=stream; video.hidden=false; await video.play(); CX();
+    stat("Memuatkan AI pengesan tangan…");
+    let vision;
+    try{ vision=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14"); }
+    catch(e){ throw new Error(camErr(new Error("import "+(e&&e.message)))); }
+    const fs=await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+    H.hl=await makeLandmarker(vision,fs);
+    if(H.cancel){ H.stop(); CX(); }
+    H.on=true;
+  };
+  H.stop=()=>{
+    H.cancel=true; H.on=false; H.pts=null; H.x=null; H.pinch=false;
+    try{ const s=video.srcObject; if(s)s.getTracks().forEach(t=>t.stop()); }catch(e){}
+    video.srcObject=null; video.hidden=true;
+    try{ if(H.hl)H.hl.close(); }catch(e){}
+    H.hl=null;
+  };
+  H.update=(thr)=>{
+    H.was=H.pinch;
+    if(!H.on||!H.hl||video.readyState<2||video.currentTime===H.lastT)return false;
+    H.lastT=video.currentTime;
+    const res=H.hl.detectForVideo(video,performance.now());
+    if(!res.landmarks||!res.landmarks.length){ H.pts=null; H.x=null; H.pinch=false; return true; }
+    const W=box.clientWidth, Hh=box.clientHeight, vw=video.videoWidth||640, vh=video.videoHeight||480;
+    const sc=Math.max(W/vw,Hh/vh), ox=(W-vw*sc)/2, oy=(Hh-vh*sc)/2;
+    H.pts=res.landmarks[0].map(p=>({x:W-(p.x*vw*sc+ox),y:p.y*vh*sc+oy}));
+    const a=H.pts[4], b=H.pts[8], w=H.pts[0];
+    H.x=(a.x+b.x)/2; H.y=(a.y+b.y)/2;
+    const span=Math.hypot(w.x-H.pts[9].x,w.y-H.pts[9].y)||1;
+    const tips=[8,12,16,20].map(k=>Math.hypot(H.pts[k].x-w.x,H.pts[k].y-w.y)).reduce((s,v)=>s+v,0)/4;
+    H.pinch=Math.hypot(a.x-b.x,a.y-b.y)<(thr||45)||tips<span*1.05;
+    return true;
+  };
+  // Lukis rangka tangan 21 titik: cyan = sedia, emas = memegang
+  H.draw=(ctx,t)=>{
+    if(!H.on||!H.pts)return;
+    const col=H.pinch?"#F59E0B":"#06B6D4";
+    ctx.save();
+    ctx.strokeStyle=col; ctx.lineWidth=3; ctx.shadowColor=col; ctx.shadowBlur=8;
+    HAND_LINKS.forEach(([i,j])=>{
+      ctx.beginPath(); ctx.moveTo(H.pts[i].x,H.pts[i].y); ctx.lineTo(H.pts[j].x,H.pts[j].y); ctx.stroke();
+    });
+    ctx.fillStyle="#fff";
+    H.pts.forEach(p=>{ ctx.beginPath(); ctx.arc(p.x,p.y,3.5,0,Math.PI*2); ctx.fill(); });
+    ctx.shadowBlur=0;
+    const r=H.pinch?13+Math.sin((t||0)/120)*3:22;
+    ctx.lineWidth=3; ctx.beginPath(); ctx.arc(H.x,H.y,r,0,Math.PI*2); ctx.stroke();
+    if(H.pinch){ ctx.fillStyle="rgba(245,158,11,.25)"; ctx.fill(); }
+    ctx.font="700 12px 'Atkinson Hyperlegible',sans-serif"; ctx.textAlign="center"; ctx.fillStyle=col;
+    ctx.fillText(H.pinch?"✊ MEMEGANG":"🖐️ SEDIA",H.x,H.y-r-8);
+    ctx.restore();
+  };
+  return H;
+}
+
+const hand=makeHand(T.cv,$("#vid"));
+function trackHand(){
+  if(!hand.update(48))return;
+  const g=zoneGeom(T.cv);
+  if(hand.x==null){ if(T.state==="drag")holdPos(); return; }
+  if(hand.pinch&&!hand.was&&started&&(T.state==="held"||T.state==="rest")&&
+     Math.abs(hand.x-T.x)<g.cardW/2+32&&Math.abs(hand.y-T.y)<g.cardH/2+32){
+    T.state="drag";
+  }
+  if(hand.pinch&&T.state==="drag"){
+    T.x=Math.max(g.cardW/2,Math.min(g.w-g.cardW/2,hand.x));
+    T.y=Math.max(g.cardH/2,Math.min(g.h-g.cardH/2,hand.y));
+  }
+  if(!hand.pinch&&hand.was&&T.state==="drag"){
+    const z=hitZone(T.x,T.y,g);
+    if(z)triggerClassify(z);
+    else holdPos();
+  }
+}
+
+$("#camBtn").onclick=async()=>{
+  const st=$("#camStat");
+  try{
+    await hand.start(t=>st.textContent=t);
+    if(!started)$("#startBtn").click();
+    st.textContent="Gerak tangan aktif: rangka tangan 21 titik kamu kelihatan di skrin. Cubit kad haiwan untuk memegang, bawa ke zon Bertelur atau Beranak, buka jari untuk melepaskan.";
+  }catch(e){
+    if(e&&e.message==="dibatalkan")return;
+    st.textContent="Kamera atau gerak tangan tidak dapat digunakan di sini ("+(e&&e.message?e.message:e)+"). Guna sentuhan atau tetikus.";
+    hand.on=false;
+  }
+};
+(function(){
+  const cb=$("#camBtn");
+  if(!cb)return;
+  const orig=cb.onclick, lab=cb.innerHTML;
+  const off=()=>{ hand.stop(); cb.innerHTML=lab; };
+  cb.onclick=async(e)=>{
+    if(hand.on||hand.starting){
+      off();
+      const st=$("#camStat");
+      if(st)st.textContent="Kamera ditutup. Teruskan dengan jari atau tetikus.";
+      return;
+    }
+    cb.innerHTML="⏹ Tutup kamera";
+    await orig(e);
+    if(!hand.on&&!hand.starting)cb.innerHTML=lab;
+  };
+  window.__handOff=()=>{ if(hand.on||hand.starting)off(); };
+})();
+
+renderMissions();
+renderPicker();
+updateAnimalHUD();
+T.size();
+requestAnimationFrame(loop);
+
+/* ================= FASA 2: RENUNG ================= */
+// 3 Soalan "Apa yang berubah apabila..." daripada Jadual Perancangan
+const RO_QS=[
+  {id:"ro1",label:"Soalan 1 (Habitat)",
+   q:"Apa yang berubah pada cara pembiakan apabila kita membandingkan dua haiwan yang sama-sama hidup di laut, iaitu <b>penyu</b> dan <b>ikan paus</b>?",
+   o:["Kedua-duanya bertelur di laut","Cara pembiakan berbeza: penyu bertelur, ikan paus beranak","Kedua-duanya beranak di laut"],
+   a:1,
+   why:"Penyu bertelur di dalam pasir pantai, manakala ikan paus beranak dan menyusukan anaknya. Jadi, habitat atau tempat tinggal tidak menentukan cara pembiakan.",
+   keywords:[
+     ["penyu bertelur (pasir/pantai)",/penyu|bertelur|telur|pasir|pantai/],
+     ["ikan paus beranak / menyusu",/paus|beranak|susu|menyusu/],
+     ["habitat tidak menentukan / berbeza",/habitat|tempat tinggal|laut|tidak menentukan|berbeza|lain/]
+   ]},
+  {id:"ro2",label:"Soalan 2 (Terbang)",
+   q:"Apa yang berubah pada cara pembiakan apabila kita beralih daripada haiwan yang boleh terbang seperti <b>rama-rama</b> kepada <b>kelawar</b>?",
+   o:["Berubah daripada bertelur kepada beranak","Kedua-duanya bertelur kerana boleh terbang","Berubah daripada beranak kepada bertelur"],
+   a:0,
+   why:"Rama-rama bertelur (menetas menjadi ulat, kemudian kepompong), manakala kelawar beranak dan menyusukan anaknya. Boleh terbang tidak bermaksud bertelur.",
+   keywords:[
+     ["rama-rama bertelur (ulat/kepompong)",/rama|bertelur|telur|ulat|kepompong/],
+     ["kelawar beranak / menyusu",/kelawar|beranak|susu|menyusu/],
+     ["boleh terbang tidak bermaksud bertelur",/terbang|tidak|bukan|berubah|berbeza/]
+   ]},
+  {id:"ro3",label:"Soalan 3 (Perkembangan anak)",
+   q:"Apa yang berubah pada tempat perkembangan anak apabila kita membandingkan haiwan bertelur (seperti <b>ayam</b>) dengan haiwan beranak (seperti <b>lembu</b> atau <b>kucing</b>)?",
+   o:["Tiada perbezaan tempat perkembangan anak","Bertelur: di dalam telur di luar badan ibu; Beranak: di dalam badan ibu","Bertelur: di dalam badan ibu; Beranak: di dalam telur"],
+   a:1,
+   why:"Bagi haiwan bertelur, anak berkembang di dalam telur di luar badan ibu dan menetas. Bagi haiwan beranak, anak berkembang di dalam badan ibu, dilahirkan hidup dan menyusu daripada ibunya.",
+   keywords:[
+     ["bertelur: telur di luar badan / menetas",/telur|luar badan|menetas|eram|ayam/],
+     ["beranak: dalam badan ibu / lahir hidup",/dalam badan|lahir|hidup|beranak|kucing|lembu/],
+     ["anak menyusu daripada ibu",/susu|menyusu/]
+   ]}
+];
+
+let roTopicIdx=0;
+let roStep=0;
+
+function activeDataset(){
+  const solvedList=ANIMALS.filter(a=>S.solved[a.id]);
+  return solvedList.length>=3?{list:solvedList,own:true}:{list:ANIMALS,own:false};
+}
+
+function renderRO(){
+  const ds=activeDataset();
+  $("#logBody").innerHTML=ds.list.map((a,i)=>`<tr><td>${i+1}</td><td>${a.emoji} <b>${a.nama}</b></td><td>${a.habitat}</td><td><span class="pill-badge ${a.cara==="bertelur"?"pill-egg":"pill-live"}">${a.cara==="bertelur"?"Bertelur":"Beranak"}</span></td><td>${a.petunjuk}</td></tr>`).join("")+
+    (ds.own?"":`<tr><td colspan="5" class="muted">Contoh data lengkap 8 haiwan dipaparkan. Kembali ke fasa Alami untuk melengkapkan rekod pengelasan kamu sendiri.</td></tr>`);
+  drawChart(ds.list);
+  renderRoQuiz();
+  renderRoVoice();
+}
+
+function renderRoQuiz(){
+  const q=RO_QS[roStep];
+  $("#roQ").innerHTML=`<h3>Renung ${roStep+1}/3 · ${q.label}</h3><p>${q.q}</p><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join("")}</div><div id="roFb"></div>`;
+  $$("#roQ .opt").forEach(b=>b.onclick=()=>{
+    if($("#roQ .right"))return;
+    const ok=+b.dataset.k===q.a;
+    b.classList.add(ok?"right":"wrong");
+    if(!ok)$$("#roQ .opt")[q.a].classList.add("right");
+    if(ok){ star(1); sd("pujian",`${pr()} ${q.why}`); }
+    else sd("cadangan","Lihat semula jadual log dan carta corak di atas. Bandingkan haiwan yang berkongsi habitat yang sama.");
+    $("#roFb").innerHTML=`<div class="fb ${ok?"ok":"bad"}">${ok?pr():"Semak semula jadual dan carta."} ${q.why}</div>`+
+      (roStep<RO_QS.length-1?`<div class="row" style="margin-top:8px"><button class="btn sm" id="roNext">Soalan seterusnya</button></div>`:`<div class="fb info" style="margin-top:8px">Kamu sudah menemui corak penting! Lengkapkan refleksi suara/bertulis di bawah, kemudian teruskan ke fasa Faham.</div>`);
+    const n=$("#roNext");
+    if(n)n.onclick=()=>{ roStep++; renderRoQuiz(); };
+    if(roStep===RO_QS.length-1){ S.done[1]=true; award("Pencari Corak"); }
+    save();
+  });
+}
+
+function renderRoVoice(){
+  $("#roTopicPick").innerHTML=RO_QS.map((q,i)=>`<button type="button" class="chip" data-ti="${i}" aria-pressed="${i===roTopicIdx}">${q.label}</button>`).join("");
+  $$("#roTopicPick button").forEach(b=>b.onclick=()=>{
+    roTopicIdx=+b.dataset.ti;
+    renderRoVoice();
+  });
+  const q=RO_QS[roTopicIdx];
+  $("#roPromptText").innerHTML=q.q;
+  $("#roText").value=S.roTexts[q.id]||"";
+  $("#roTxtFb").innerHTML="";
+}
+
+function drawChart(list){
+  const c=$("#chart");
+  sizeCanvas(c);
+  const ctx=c.getContext("2d"), W=c.clientWidth, H=c.clientHeight;
+  if(!W)return;
+  ctx.clearRect(0,0,W,H);
+
+  const groups=[
+    {k:"darat",label:"Darat"},
+    {k:"air",label:"Laut & Air"},
+    {k:"udara",label:"Udara"}
+  ];
+  const padL=14, padR=14, padT=34, padB=28;
+  const colW=(W-padL-padR)/3;
+
+  // Tajuk petunjuk atas
+  ctx.font="700 12.5px 'Atkinson Hyperlegible',sans-serif";
+  ctx.textAlign="left";
+  ctx.fillStyle="#1864AB"; ctx.fillRect(padL,10,12,12); ctx.fillText("Bertelur",padL+17,20);
+  ctx.fillStyle="#2B8A3E"; ctx.fillRect(padL+90,10,12,12); ctx.fillText("Beranak",padL+107,20);
+
+  groups.forEach((gr,idx)=>{
+    const x0=padL+idx*colW+4, w=colW-8, y0=padT, h=H-padT-padB;
+    roundRectPath(ctx,x0,y0,w,h,12);
+    ctx.fillStyle="#F8FAF6";
+    ctx.fill();
+    ctx.strokeStyle="#D9DED3";
+    ctx.lineWidth=1.5;
+    ctx.stroke();
+
+    ctx.fillStyle="#1B2430";
+    ctx.font="800 13.5px 'Bricolage Grotesque',sans-serif";
+    ctx.textAlign="center";
+    ctx.fillText(gr.label,x0+w/2,y0+h+18);
+
+    const items=list.filter(a=>a.kumpulan===gr.k);
+    items.forEach((a,j)=>{
+      const pillH=34, pillY=y0+12+j*(pillH+8);
+      if(pillY+pillH>y0+h-4)return;
+      roundRectPath(ctx,x0+8,pillY,w-16,pillH,9);
+      ctx.fillStyle=a.cara==="bertelur"?"#E1EEFB":"#E3F4E6";
+      ctx.fill();
+      ctx.strokeStyle=a.cara==="bertelur"?"#1864AB":"#2B8A3E";
+      ctx.lineWidth=1.5;
+      ctx.stroke();
+
+      ctx.fillStyle="#1B2430";
+      ctx.font="700 12.5px 'Atkinson Hyperlegible',sans-serif";
+      ctx.textAlign="center";
+      ctx.fillText(`${a.emoji} ${a.nama}`,x0+w/2,pillY+15);
+      ctx.font="700 10.5px 'Atkinson Hyperlegible',sans-serif";
+      ctx.fillStyle=a.cara==="bertelur"?"#1864AB":"#2B8A3E";
+      ctx.fillText(a.cara==="bertelur"?"BERTELUR":"BERANAK",x0+w/2,pillY+28);
+    });
+  });
+}
+
+/* ===== Suara ke Teks (Web Speech API) dengan semakan automatik selepas bercakap ===== */
+function mic(btn,ta,stat,cb){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  btn.onclick=()=>{
+    if(!SR){
+      stat.textContent="Pelayar ini tidak menyokong suara ke teks. Guna Chrome atau Edge, atau taip sahaja.";
+      return;
+    }
+    try{
+      const r=new SR();
+      r.lang="ms-MY";
+      r.interimResults=true;
+      const base=ta.value?ta.value+" ":"";
+      btn.classList.add("on");
+      stat.textContent="Mendengar… bercakap sekarang.";
+      r.onresult=e=>{
+        let t="";
+        for(const res of e.results)t+=res[0].transcript;
+        ta.value=base+t;
+        ta.dispatchEvent(new Event("input"));
+      };
+      r.onerror=e=>{
+        stat.textContent=e.error==="not-allowed"?"Mikrofon tidak dibenarkan. Buka melalui pautan https dan benarkan mikrofon.":"Tidak dapat mendengar ("+e.error+"). Cuba lagi atau taip.";
+      };
+      r.onend=()=>{
+        btn.classList.remove("on");
+        if(stat.textContent.startsWith("Mendengar"))stat.textContent="Selesai. Jawapan kamu telah ditukar kepada teks dan disemak.";
+        if(cb)cb();
+      };
+      r.start();
+    }catch(e){
+      stat.textContent="Suara ke teks tidak dapat dimulakan di sini. Taip sahaja.";
+    }
+  };
+}
+
+$("#roText").oninput=()=>{
+  const q=RO_QS[roTopicIdx];
+  S.roTexts[q.id]=$("#roText").value;
+  save();
+};
+$("#roCheck").onclick=()=>{
+  const q=RO_QS[roTopicIdx];
+  const n=sdCheck($("#roText").value,q.keywords,$("#roTxtFb"));
+  if(n>=2&&!S["roStar_"+q.id]){
+    S["roStar_"+q.id]=true;
+    star(1);
+    save();
+  }
+};
+mic($("#roMic"),$("#roText"),$("#roMicStat"),()=>$("#roCheck").click());
+
+/* ================= FASA 3: FAHAM + KUIZ PUSTAKA AIAdaptif ================= */
+let mapSel=0;
+let quizInitDone=false;
+
+// Bank 9 soalan daripada Lampiran B Jadual Perancangan (3 Mudah, 3 Sederhana, 3 Sukar)
+const SOALAN_FAHAM=[
+  {lvl:1,c:"konsepA",t:"Ayam membiak dengan cara ____.",
+   o:["Bertelur","Beranak","Menyusukan anak","Melahirkan anak hidup"],
+   a:"Bertelur",h:"Ibu ayam mengeram telur sehingga menetas."},
+  {lvl:1,c:"konsepA",t:"Antara haiwan berikut, manakah yang membiak dengan cara beranak?",
+   o:["Kucing","Ayam","Katak","Rama-rama"],
+   a:"Kucing",h:"Anak haiwan ini menyusu daripada ibunya."},
+  {lvl:1,c:"konsepA",t:"Apakah yang keluar apabila telur katak menetas?",
+   o:["Berudu","Ulat","Kepompong","Anak ayam"],
+   a:"Berudu",h:"Telur katak menetas di dalam air."},
+  {lvl:2,c:"konsepB",t:"Ikan paus hidup di laut. Bagaimanakah ikan paus membiak?",
+   o:["Beranak","Bertelur di dalam pasir","Bertelur di dalam air","Mengeram telur"],
+   a:"Beranak",h:"Walaupun hidup di laut, ikan paus menyusukan anaknya."},
+  {lvl:2,c:"konsepB",t:"Kelawar boleh terbang. Adakah kelawar bertelur?",
+   o:["Tidak, kelawar beranak","Ya, kelawar bertelur di gua","Ya, kerana semua haiwan terbang bertelur","Ya, kelawar bertelur di pokok"],
+   a:"Tidak, kelawar beranak",h:"Walaupun boleh terbang, kelawar menyusukan anaknya."},
+  {lvl:2,c:"konsepB",t:"Antara haiwan besar berikut, manakah yang membiak dengan cara bertelur?",
+   o:["Buaya","Gajah","Lembu","Ikan paus"],
+   a:"Buaya",h:"Saiz tidak menentukan cara pembiakan haiwan."},
+  {lvl:3,c:"konsepC",t:"Mengapakah ikan paus dikelaskan sebagai haiwan beranak dan bukan seperti ikan biasa?",
+   o:["Ia melahirkan anak hidup dan menyusukan anaknya","Ia hidup di laut yang luas","Saiz badannya sangat besar","Ia bertelur di dalam pasir pantai"],
+   a:"Ia melahirkan anak hidup dan menyusukan anaknya",h:"Ingat ciri ikan paus sebagai mamalia dalam nota."},
+  {lvl:3,c:"konsepB",t:"Ali berkata, \"Semua haiwan yang hidup di dalam air bertelur.\" Adakah Ali betul?",
+   o:["Tidak, kerana ikan paus atau ikan lumba-lumba beranak","Betul, kerana semua haiwan laut seperti penyu bertelur","Betul, kerana haiwan laut tidak menyusu","Tidak, kerana katak beranak di dalam air"],
+   a:"Tidak, kerana ikan paus atau ikan lumba-lumba beranak",h:"Semak contoh haiwan laut yang beranak dan menyusukan anaknya."},
+  {lvl:3,c:"konsepC",t:"Platipus menyusukan anaknya tetapi bertelur. Apakah yang boleh kita simpulkan?",
+   o:["Menyusukan anak tidak selalu bermaksud beranak; perlu lihat cara anak dilahirkan","Platipus ialah haiwan beranak kerana ia menyusu","Semua haiwan bertelur juga menyusukan anak","Cara anak dilahirkan tidak penting dalam pengelasan"],
+   a:"Menyusukan anak tidak selalu bermaksud beranak; perlu lihat cara anak dilahirkan",h:"Bezakan antara cara anak dilahirkan dengan cara anak diberi makan."}
+];
+
+// Aktiviti pembetulan bagi setiap konsep daripada Lampiran C Jadual Perancangan
+const PEMBETULAN_FAHAM={
+  konsepA:{
+    t:"Padankan 2 Kad Asas (Ayam vs Kucing)",
+    d:"Bertelur: anak berkembang di dalam telur di luar badan ibu lalu menetas (contoh: ayam). Beranak: anak berkembang di dalam badan ibu, dilahirkan hidup dan menyusu daripada ibunya (contoh: kucing)."
+  },
+  konsepB:{
+    t:"Pecahkan 3 Mitos: Habitat, Terbang & Saiz",
+    d:"Bandingkan 3 pasangan ini: (1) Penyu bertelur vs Ikan paus beranak (laut), (2) Rama-rama bertelur vs Kelawar beranak (terbang), dan (3) Buaya besar tetapi bertelur vs Tikus kecil tetapi beranak. Tempat tinggal, kebolehan terbang dan saiz tidak menentukan cara pembiakan."
+  },
+  konsepC:{
+    t:"Semak Kad Kes Khas & Cara Anak Dilahirkan",
+    d:"Ikan paus ialah mamalia laut yang beranak, menyusukan anak dan bernafas dengan paru-paru. Ikan gapi ialah ikan yang beranak. Platipus dan landak berduri (ekidna) ialah mamalia yang bertelur tetapi tetap menyusukan anaknya. Pengelasan bergantung pada cara anak dilahirkan."
+  }
+};
+
+function mapSdKind(jenis){
+  const k=String(jenis||"cadangan").toLowerCase();
+  if(SD_L[k])return k;
+  if(k==="ok"||k==="betul"||k==="pujian")return "pujian";
+  if(k==="ganjaran"||k==="lencana")return "ganjaran";
+  if(k==="pencetus"||k==="mula")return "pencetus";
+  if(k==="peringatan")return "peringatan";
+  return "cadangan";
+}
+
+function initAIAdaptifKuiz(){
+  if(quizInitDone)return;
+  if(window.AIAdaptif&&typeof window.AIAdaptif.kuiz==="function"){
+    quizInitDone=true;
+    window.AIAdaptif.kuiz("#kuizAdaptif",{
+      soalan:SOALAN_FAHAM,
+      pembetulan:PEMBETULAN_FAHAM,
+      jumlah:8,
+      mesej:(jenis,teks)=>{
+        const j=mapSdKind(jenis);
+        sd(j,teks);
+        if(j==="pujian")star(1);
+        if(j==="ganjaran"||/selesai|tahniah|lencana/i.test(String(teks))){
+          S.done[2]=true;
+          award("Pakar Pembiakan");
+          save();
+        }
+      }
+    });
+  }else{
+    $("#kuizAdaptif").innerHTML='<div class="fb info">Pustaka <b>AIAdaptif</b> sedang dimuat atau memerlukan sambungan internet. Sila semak sambungan internet dan muat semula halaman.</div>';
+  }
+}
+
+function renderAC(){
+  const ds=activeDataset();
+  if(mapSel>=ds.list.length)mapSel=0;
+  $("#mapPick").innerHTML=ds.list.map((a,i)=>`<button class="opt" data-i="${i}" ${i===mapSel?'style="border-color:var(--ac);background:var(--ac-soft)"':""}>${a.emoji} ${a.nama}</button>`).join("");
+  $$("#mapPick .opt").forEach(b=>b.onclick=()=>{ mapSel=+b.dataset.i; renderAC(); });
+
+  const a=ds.list[mapSel];
+  const konsepLabel=(a.id==="paus"||a.id==="kelawar")?"Konsep B & C (Sering Disalah Anggap)":"Konsep A (Dua Cara Pembiakan)";
+  $("#mapBox").innerHTML=`<div class="side"><b>${a.emoji} ${a.nama}</b><br>Habitat: ${a.habitat}<br><small class="muted">${a.petunjuk}</small></div><div class="eq">→</div><div class="side"><b>Cara Pembiakan</b><br><b style="font-size:22px;color:${a.cara==="bertelur"?"#1864AB":"#2B8A3E"}">${a.cara==="bertelur"?"BERTELUR":"BERANAK"}</b><br><small class="muted">${konsepLabel}</small></div>`;
+  $("#mapNote").innerHTML=`<b>Kesimpulan:</b> ${a.okMsg}`;
+  drawScale();
+  $("#acText").value=S.acText||"";
+  initAIAdaptifKuiz();
+}
+
+function drawScale(){
+  const c=$("#scale");
+  sizeCanvas(c);
+  const ctx=c.getContext("2d"), W=c.clientWidth, H=c.clientHeight;
+  if(!W)return;
+  ctx.clearRect(0,0,W,H);
+
+  const cols=[
+    {title:"MITOS 1: HAIWAN AIR",a:"🐢 Penyu",ac:"Bertelur",b:"🐋 Ikan paus",bc:"Beranak",note:"Habitat bukan penentu"},
+    {title:"MITOS 2: BOLEH TERBANG",a:"🦋 Rama-rama",ac:"Bertelur",b:"🦇 Kelawar",bc:"Beranak",note:"Terbang bukan penentu"},
+    {title:"MITOS 3: SAIZ BADAN",a:"🐊 Buaya (besar)",ac:"Bertelur",b:"🐭 Tikus (kecil)",bc:"Beranak",note:"Saiz bukan penentu"}
+  ];
+  const pad=8, gap=10, cw=(W-pad*2-gap*2)/3;
+  cols.forEach((col,i)=>{
+    const x=pad+i*(cw+gap), y=8, h=H-16;
+    roundRectPath(ctx,x,y,cw,h,12);
+    ctx.fillStyle="#F8FAF6"; ctx.fill();
+    ctx.strokeStyle="#D9DED3"; ctx.lineWidth=1.5; ctx.stroke();
+
+    ctx.textAlign="center";
+    ctx.fillStyle="#C92A2A"; ctx.font="800 11px 'Bricolage Grotesque',sans-serif";
+    ctx.fillText(col.title,x+cw/2,y+20);
+
+    // Kad bertelur
+    roundRectPath(ctx,x+8,y+30,cw-16,42,8);
+    ctx.fillStyle="#E1EEFB"; ctx.fill();
+    ctx.fillStyle="#1B2430"; ctx.font="700 12.5px 'Atkinson Hyperlegible',sans-serif";
+    ctx.fillText(col.a,x+cw/2,y+47);
+    ctx.fillStyle="#1864AB"; ctx.font="800 11px 'Atkinson Hyperlegible',sans-serif";
+    ctx.fillText(col.ac.toUpperCase(),x+cw/2,y+64);
+
+    // Kad beranak
+    roundRectPath(ctx,x+8,y+80,cw-16,42,8);
+    ctx.fillStyle="#E3F4E6"; ctx.fill();
+    ctx.fillStyle="#1B2430"; ctx.font="700 12.5px 'Atkinson Hyperlegible',sans-serif";
+    ctx.fillText(col.b,x+cw/2,y+97);
+    ctx.fillStyle="#2B8A3E"; ctx.font="800 11px 'Atkinson Hyperlegible',sans-serif";
+    ctx.fillText(col.bc.toUpperCase(),x+cw/2,y+114);
+
+    ctx.fillStyle="#5B6675"; ctx.font="700 11px 'Atkinson Hyperlegible',sans-serif";
+    ctx.fillText("✓ "+col.note,x+cw/2,y+h-12);
+  });
+}
+
+$("#acText").oninput=()=>{ S.acText=$("#acText").value; save(); };
+const AC_K=[
+  ["melahirkan anak hidup / dalam badan ibu",/beranak|lahir|hidup|dalam badan/],
+  ["menyusukan anak",/susu|menyusu/],
+  ["ikan paus atau kelawar (mamalia)",/paus|kelawar|mamalia|paru/],
+  ["habitat atau kebolehan terbang tidak menentukan",/habitat|laut|air|terbang|tidak menentukan|bukan|walaupun/]
+];
+$("#acCheck").onclick=()=>{
+  const n=sdCheck($("#acText").value,AC_K,$("#acFb"));
+  if(n>=2&&!S.acStar){
+    S.acStar=true;
+    star(2);
+    save();
+  }
+};
+mic($("#acMic"),$("#acText"),$("#acMicStat"),()=>$("#acCheck").click());
+
+/* ================= FASA 4: CUBA (3 SITUASI BAHARU + AIAdaptif.tahap & AIAdaptif.rekod) ================= */
+const CH=[
+  {id:"c1",lvl:1,concept:"konsepB",
+   t:"Ikan lumba-lumba (Cabaran Haiwan Laut)",
+   emoji:"🐬",nama:"Ikan lumba-lumba",
+   clue:"Habitat: Laut · Haiwan ini hidup di laut seperti ikan paus.",
+   d:"Haiwan baharu ini hidup di laut. Ramal dahulu cara pembiakannya sebelum menguji!",
+   ans:"beranak",
+   h:"Ingat semula haiwan laut yang sering disalah anggap seperti ikan paus. Adakah semua haiwan laut bertelur?",
+   fact:"<b>Beranak!</b> Ikan lumba-lumba hidup di laut tetapi beranak dan menyusukan anaknya."},
+  {id:"c2",lvl:2,concept:"konsepB",
+   t:"Buaya (Cabaran Saiz Haiwan)",
+   emoji:"🐊",nama:"Buaya",
+   clue:"Saiz: Sangat besar · Hidup di air dan darat.",
+   d:"Haiwan ini mempunyai saiz badan yang sangat besar. Ramal cara pembiakannya dahulu, kemudian uji!",
+   ans:"bertelur",
+   h:"Adakah saiz haiwan menentukan cara pembiakan? Ingat perbandingan buaya dan tikus.",
+   fact:"<b>Bertelur!</b> Saiz tidak menentukan cara pembiakan; buaya besar tetapi bertelur (manakala tikus kecil tetapi beranak)."},
+  {id:"c3",lvl:3,concept:"konsepC",
+   t:"Platipus (Cabaran Kes Khas)",
+   emoji:"🦆",nama:"Platipus",
+   clue:"Ciri khas: Mamalia yang menyusukan anaknya.",
+   d:"Haiwan ini menyusukan anaknya seperti mamalia lain. Ramal cara pembiakannya dahulu, kemudian uji!",
+   ans:"bertelur",
+   h:"Berhati-hati dengan kes khas! Menyusukan anak tidak selalu bermaksud beranak.",
+   fact:"<b>Bertelur!</b> Platipus ialah mamalia yang bertelur tetapi tetap menyusukan anaknya; pengelasan perlu melihat cara anak dilahirkan."}
+];
+
+const ARAS_N=["","Mudah","Sederhana","Sukar"];
+const A={cur:null,cv:$("#cv2"),tested:false,t0:0,fails:0,lastGuess:null};
+
+function getAITahap(){
+  try{
+    if(window.AIAdaptif&&typeof window.AIAdaptif.tahap==="function"){
+      const t=window.AIAdaptif.tahap();
+      if(t&&typeof t.lvl==="number")return t;
+    }
+  }catch(e){}
+  return {lvl:2,tier:"sederhana"};
+}
+
+function recC(){
+  const L=getAITahap().lvl||2;
+  const left=CH.filter(c=>!S.chal[c.id]);
+  return left.sort((a,b)=>Math.abs(a.lvl-L)-Math.abs(b.lvl-L)||CH.indexOf(a)-CH.indexOf(b))[0]||null;
+}
+
+function renderCubaAiaPanel(){
+  const box=$("#cubaAiaBox");
+  const st=getAITahap();
+  const lvl=st.lvl||2;
+  const rc=recC();
+  box.innerHTML=`<div class="aia"><div class="aiah"><span class="sd sd-ai">AI Adaptif</span><b>Aras disyorkan: ${ARAS_N[lvl]||"Sederhana"} (Aras ${lvl})</b></div><p style="margin:0;font-size:15px">${rc?`Berdasarkan prestasi kamu, AI Adaptif mencadangkan cabaran: <b>${rc.t}</b>.`:`Semua 3 cabaran baharu telah selesai! Kamu boleh mengulang mana-mana cabaran di bawah.`}</p></div>`;
+}
+
+function renderAE(){
+  renderCubaAiaPanel();
+  const rc=recC();
+  $("#chalList").innerHTML=CH.map(c=>`<button type="button" data-id="${c.id}" class="${S.chal[c.id]?"done":""}" aria-pressed="${A.cur&&A.cur.id===c.id}"><b>${c.emoji} ${c.t}</b><small>Aras ${c.lvl} (${ARAS_N[c.lvl]})${rc&&rc.id===c.id?" · 🧠 Disyorkan AI":""}</small></button>`).join("");
+  $$("#chalList button").forEach(b=>b.onclick=()=>pickC(CH.find(c=>c.id===b.dataset.id)));
+  if(!A.cur)pickC(rc||CH[0]);
+  else{ sizeCanvas(A.cv); drawA(); }
+  evidence();
+}
+
+function pickC(c){
+  A.cur=c;
+  A.t0=Date.now();
+  A.fails=0;
+  A.tested=false;
+  A.lastGuess=null;
+  $$("#chalList button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===c.id));
+  $("#cTitle").textContent=`${c.emoji} ${c.t}`;
+  $("#cDesc").textContent=c.d;
+  $("#cFb").innerHTML="";
+  $("#cAsk").innerHTML=`<div style="display:flex;flex-direction:column;gap:6px"><label style="font-weight:700;font-size:15px">Pilih ramalan kamu terlebih dahulu:</label><div class="opts" id="cPredOpts"><button type="button" class="chip" data-pred="bertelur" aria-pressed="false">🥚 Bertelur</button><button type="button" class="chip" data-pred="beranak" aria-pressed="false">🍼 Beranak</button></div></div>`;
+  $$("#cPredOpts button").forEach(b=>b.onclick=()=>{
+    A.lastGuess=b.dataset.pred;
+    $$("#cPredOpts button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    A.tested=false;
+    drawA();
+  });
+  sd("pencetus",`Cabaran baharu: <b>${c.nama}</b>. Ramal sama ada haiwan ini bertelur atau beranak, kemudian tekan <b>Uji Ramalan</b>.`);
+  sizeCanvas(A.cv);
+  drawA();
+}
+
+function drawA(){
+  const c=A.cv, ctx=c.getContext("2d"), W=c.clientWidth, H=c.clientHeight;
+  if(!W||!A.cur)return;
+  ctx.clearRect(0,0,W,H);
+  const ch=A.cur;
+
+  // Latar lembut
+  const pad=14, midY=H*0.52;
+  // Dua zon hasil di bahagian bawah
+  const zW=(W-pad*3)/2, zH=H-midY-pad;
+  const eggX=pad, liveX=pad*2+zW;
+
+  const drawBox=(x,label,emoji,isMatch,colBg,colBrd)=>{
+    roundRectPath(ctx,x,midY,zW,zH,14);
+    ctx.fillStyle=isMatch?colBg:"rgba(255,255,255,0.88)";
+    ctx.fill();
+    ctx.lineWidth=isMatch?4:2;
+    ctx.strokeStyle=isMatch?colBrd:"#D9DED3";
+    ctx.stroke();
+    ctx.textAlign="center";
+    ctx.font="24px sans-serif";
+    ctx.fillText(emoji,x+zW/2,midY+34);
+    ctx.font="800 16px 'Bricolage Grotesque',sans-serif";
+    ctx.fillStyle=colBrd;
+    ctx.fillText(label,x+zW/2,midY+60);
+    if(isMatch){
+      ctx.font="700 13px 'Atkinson Hyperlegible',sans-serif";
+      ctx.fillStyle="#1B2430";
+      ctx.fillText(`✓ ${ch.emoji} ${ch.nama}`,x+zW/2,midY+84);
+    }
+  };
+
+  drawBox(eggX,"BERTELUR","🥚",A.tested&&ch.ans==="bertelur","#E1EEFB","#1864AB");
+  drawBox(liveX,"BERANAK","🍼",A.tested&&ch.ans==="beranak","#E3F4E6","#2B8A3E");
+
+  // Kad haiwan cabaran di bahagian atas
+  const cw=Math.min(340,W-28), chH=100, cx=W/2, cy=62;
+  roundRectPath(ctx,cx-cw/2,cy-chH/2,cw,chH,14);
+  ctx.fillStyle="#FFFFFF";
+  ctx.fill();
+  ctx.lineWidth=2.5;
+  ctx.strokeStyle=A.tested?"#2B8A3E":"#0B7285";
+  ctx.stroke();
+
+  ctx.textAlign="center";
+  ctx.font="34px sans-serif";
+  ctx.fillText(ch.emoji,cx,cy-10);
+  ctx.fillStyle="#1B2430";
+  ctx.font="800 18px 'Bricolage Grotesque',sans-serif";
+  ctx.fillText(ch.nama,cx,cy+15);
+  ctx.fillStyle="#495057";
+  ctx.font="600 12.5px 'Atkinson Hyperlegible',sans-serif";
+  wrapText(ctx,ch.clue,cx,cy+33,cw-20,15);
+}
+
+$("#cTest").onclick=()=>{
+  const c=A.cur;
+  if(!c)return;
+  if(!A.lastGuess){
+    $("#cFb").innerHTML='<div class="fb info">Pilih ramalan kamu (Bertelur atau Beranak) terlebih dahulu sebelum menguji.</div>';
+    sd("cadangan","Pilih ramalan Bertelur atau Beranak dahulu, kemudian tekan Uji Ramalan.");
+    return;
+  }
+  const ok=A.lastGuess===c.ans;
+  A.tested=true;
+  drawA();
+
+  const secs=Math.max(1,Math.round((Date.now()-A.t0)/1000));
+  S.preds.push(ok?1:0);
+
+  // Rekod prestasi dalam pustaka AIAdaptif
+  try{
+    if(window.AIAdaptif&&typeof window.AIAdaptif.rekod==="function"){
+      window.AIAdaptif.rekod({ok,hints:A.fails,secs,exp:20,concept:c.concept});
+    }
+  }catch(e){}
+
+  if(ok){
+    if(!S.chal[c.id]){
+      S.chal[c.id]=true;
+      star(3);
+    }
+  }else{
+    A.fails++;
+  }
+  save();
+
+  const all=CH.every(x=>S.chal[x.id]);
+  if(all){
+    S.done[3]=true;
+    award("Detektif Haiwan");
+  }
+
+  const rc=recC();
+  if(ok){
+    $("#cFb").innerHTML=`<div class="fb ok"><b>${pr()} Ramalan tepat.</b> ${c.fact}</div>`+
+      (all?`<div class="fb ok" style="margin-top:8px"><b>Tahniah! Lencana Detektif Haiwan!</b> Kamu telah menyelesaikan kesemua 3 situasi baharu.</div>`
+          :`<div class="row" style="margin-top:8px"><button class="btn sm" id="cNext">Cabaran seterusnya (disyorkan AI): ${rc?rc.t:""}</button></div>`);
+    if(!all)sd("pujian",`${pr()} Ramalan tepat untuk ${c.nama}. ${c.fact}`);
+  }else{
+    $("#cFb").innerHTML=`<div class="fb bad"><b>Ramalan belum tepat.</b> Lihat hasil ujian di kanvas: ${c.fact}</div><div class="fb info" style="margin-top:8px"><span class="sd sd-ai">AI Adaptif</span> Petunjuk: ${c.h} Cuba pilih jawapan yang betul dan uji semula.</div>`;
+    sd("cadangan",`Belum tepat. Petunjuk: ${c.h}`);
+  }
+
+  const n=$("#cNext");
+  if(n&&rc)n.onclick=()=>pickC(rc);
+
+  renderCubaAiaPanel();
+  $$("#chalList button").forEach(b=>b.classList.toggle("done",!!S.chal[b.dataset.id]));
+  $$("#chalList small").forEach((sm,k)=>{
+    const item=CH[k];
+    sm.textContent=`Aras ${item.lvl} (${ARAS_N[item.lvl]})`+(rc&&rc.id===item.id?" · 🧠 Disyorkan AI":"");
+  });
+  evidence();
+  save();
+};
+
+function evidence(){
+  $("#evDone").textContent=CH.filter(c=>S.chal[c.id]).length+"/"+CH.length;
+  const p=S.preds;
+  $("#evAcc").textContent=p.length?Math.round(p.reduce((a,b)=>a+b,0)/p.length*100)+"%":"–";
+  $("#evCards").textContent=ANIMALS.filter(a=>S.solved[a.id]).length+"/"+ANIMALS.length;
+  const lvl=getAITahap().lvl||2;
+  $("#evStage").textContent=ARAS_N[lvl]||"Sederhana";
+}
+
+/* ===== Peringatan selepas 25 saat tiada tindakan (semua 4 fasa) ===== */
+sdIdle(()=>{
+  if(S.phase===0){
+    if(!started)return "Tekan salah satu butang Mula (✋ atau 📷) untuk memulakan misi.";
+    const nx=MIS.find(m=>!S.mis[m.id]);
+    return nx?"Masih di situ? Cuba selesaikan: "+nx.t:null;
+  }
+  if(S.phase===1)return "Jangan lupa jawab soalan Renung dan semak refleksi suara atau bertulis kamu.";
+  if(S.phase===2)return "Cuba terangkan dengan suara sendiri atau jawab kuiz AI Adaptif di bawah.";
+  const c=CH.find(x=>!S.chal[x.id]);
+  return c?"Satu lagi cabaran menunggu kamu: "+c.t+".":null;
+});
+
+window.addEventListener("resize",()=>{
+  T.size();
+  holdPos();
+  if(S.phase===1)drawChart(activeDataset().list);
+  if(S.phase===2)drawScale();
+  if(S.phase===3){ sizeCanvas(A.cv); drawA(); }
+});
+
+go(S.phase||0);
+})();
+</script>
+
+<script>
+/* ===== Butang Mula Semula (2 kali tekan dalam 4 saat + AIAdaptif.setSemula) & Navigasi Bawah Fasa ===== */
+(function(){
+  const R=document.getElementById('resetAll');
+  let armT=null;
+  window.resetApp=function(){
+    if(!R)return;
+    if(!R.classList.contains('warn')){
+      R.classList.add('warn');
+      R.textContent='Tekan lagi untuk padam semua';
+      clearTimeout(armT);
+      armT=setTimeout(()=>{
+        R.classList.remove('warn');
+        R.textContent='🔄 Mula semula';
+      },4000);
+      R.scrollIntoView({block:'nearest'});
+      return;
+    }
+    try{
+      (R.dataset.key||"").split(",").forEach(k=>{
+        k=k.trim();
+        if(k)localStorage.removeItem(k);
+      });
+      if(window.AIAdaptif&&typeof window.AIAdaptif.setSemula==="function"){
+        window.AIAdaptif.setSemula();
+      }
+    }catch(e){}
+    location.reload();
+  };
+  if(R)R.addEventListener('click',window.resetApp);
+})();
+
+(function(){
+  const N=["Alami","Renung","Faham","Cuba"];
+  const ph=n=>document.querySelector('.phb[data-p="'+n+'"]');
+  document.querySelectorAll('.panel[data-p]').forEach(p=>{
+    const i=+p.dataset.p;
+    const d=document.createElement('div');
+    d.className='pnav';
+    d.innerHTML=(i>0?'<button class="btn ghost" type="button" data-nav="'+(i-1)+'">← '+i+' '+N[i-1]+'</button>':'<span></span>')+
+      '<span class="sp"></span>'+
+      (i<3?'<button class="btn" type="button" data-nav="'+(i+1)+'">'+(i+2)+' '+N[i+1]+' →</button>':'<button class="btn ghost" type="button" data-nav="0">↺ Kembali ke 1 Alami</button>');
+    p.appendChild(d);
+  });
+  document.querySelectorAll('[data-nav]').forEach(b=>{
+    const pan=b.closest('.panel'), n=+b.dataset.nav;
+    const old=pan&&n>+pan.dataset.p?pan.querySelector('[data-go="'+n+'"]'):null;
+    if(old&&old.parentElement&&old.parentElement.classList.contains('row')&&old.parentElement.children.length===1)old.parentElement.hidden=true;
+    b.addEventListener('click',()=>{
+      if(old)old.click();
+      else{ const t=ph(n); if(t)t.click(); }
+    });
+  });
+})();
+</script>
+
+<footer class="credit" role="contentinfo">
+  <div class="logos"><img src="logo-ukm.png" alt="Universiti Kebangsaan Malaysia" onerror="this.remove()"><img src="logo-ftsm.png" alt="Fakulti Teknologi dan Sains Maklumat" onerror="this.remove()"></div>
+  <p><b>Didik<span class="bAR">AR</span>ealiti <span class="bAI">AI</span></b>: Simulator AR dan AI menerusi kitaran pembelajaran berasaskan pengalaman</p>
+  <p>Berdasarkan template DidikARealiti AI © 2026 FTSM, Universiti Kebangsaan Malaysia (CC BY-NC-SA 4.0)</p>
+  <p>Diadaptasi oleh [nama guru, sekolah]</p>
+  <p class="lic">Boleh dikongsi dan diadaptasi untuk pendidikan dengan mengekalkan kredit ini · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ms" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></p>
+</footer>
+</body>
+</html>
